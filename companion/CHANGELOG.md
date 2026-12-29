@@ -7,25 +7,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [2.0.0]
 
-Requires Companion 5.1 or later. Existing buttons keep working, and their feedback colours are kept.
+Requires Companion 5.1 or later. Existing buttons are converted, and their feedback colours are kept.
 
 ### Added
 
+- Support for the LPU-1. The module finds out by itself which model it is.
+- Playback names, states, cue counts and settings, and a summary of the active playbacks, as variables.
+- Actions to start or release a playback, and to change its Go Mode, Repeat, Background and Exclusive settings.
+- Feedbacks for the state, cue, settings and values of a playback, and for any playback being active.
 - Playback numbers and values can come from variables.
-- Hostnames can be used as the address.
 
 ### Changed
 
 - Moved to the current Companion module API.
 - Feedbacks use the normal button style settings.
-- The ready-made buttons are grouped by function.
+- Intensity and speed variables are always percentages. They used to switch between percentages and fractions.
+- Playback Go starts the playback right away, where it took half a second.
+- The connection status shows whether the LPU is answering.
 
 ### Fixed
 
+- Flash Playback did nothing on an LPU-2. It can now be turned on and off. Existing flash buttons have to be set to On or Off.
 - The ready-made speed buttons did not send an amount. Existing ones are corrected.
-- The ready-made buttons only showed values when the connection was named "cuety".
-- Turning off the setting that asks for updates every second had no effect until Companion restarted.
-- Saving the settings left the old connection open.
+- Several actions at once could get lost.
 
 ## [1.0.3]
 

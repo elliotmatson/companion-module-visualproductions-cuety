@@ -1,16 +1,14 @@
 # companion-module-visualproductions-cuety
 
-Bitfocus Companion module. Controls a Visual Productions Cuety LPU over UDP.
+Companion module for the Visual Productions Cuety LPU-1 and LPU-2. Requires Companion 5.1 or later.
 
-See [HELP.md](./companion/HELP.md), [CHANGELOG.md](./companion/CHANGELOG.md) and [LICENSE](./LICENSE).
+See [HELP.md](./companion/HELP.md) and [LICENSE](./LICENSE)
 
 ## Development
 
-Requires Node.js 26 and Yarn 4 (via corepack).
+- `yarn install` installs what is needed
+- `yarn test` runs the tests, which use fake LPUs
+- `yarn format` formats the code
+- `yarn package` builds the package to import in Companion
 
-```sh
-yarn install
-yarn format    # prettier
-yarn test
-yarn package   # build the module package
-```
+`src/protocol.js` has the LPU-2's documented protocol. `src/app-protocol.js` has the one of the Cuety app, which isn't documented. Be careful when trying unknown messages with that one: some of them delete playbacks or cues straight away.
